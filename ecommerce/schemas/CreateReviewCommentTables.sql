@@ -65,7 +65,7 @@ CREATE TABLE public.comment (
     -- Require reply's parent to exist in the same review
     CONSTRAINT fk_comment_parent_id FOREIGN KEY (review_id, parent_comment_id) REFERENCES public.comment(review_id, id),
 
-    -- tO PREVENT a commenter commenting on their own comment
+    -- To prevent a commenter commenting on their own comment
     CONSTRAINT check_comment_parent CHECK (parent_comment_id IS NULL OR parent_comment_id <> id),
 
     -- An active comment must contain at least one non-whitespace character.
