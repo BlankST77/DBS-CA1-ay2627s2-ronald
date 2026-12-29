@@ -13,4 +13,12 @@ const getReviewsByMemberId = async (memberId) => {
   return result.rows;
 };
 
-module.exports = { createReview, getReviewsByMemberId };
+const updateReview = async (memberId, reviewId, rating, reviewText) => {
+  const result = await query(
+    "SELECT * FROM public.update_review($1, $2, $3, $4)",
+    [memberId, reviewId, rating, reviewText]
+  );
+  return result.rows[0];
+};
+
+module.exports = { createReview, getReviewsByMemberId, updateReview };
