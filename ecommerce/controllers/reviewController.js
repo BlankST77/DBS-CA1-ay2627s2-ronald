@@ -29,4 +29,19 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview };
+const getMyReviews = async (req, res) => {
+  try {
+    if (!req.user || !req.user.id) {
+      return res.status(401).json({ success: false, message: "Please sign in." });
+    }
+
+    const memberId = req.user.id;
+    const reviews = await reviewModel.getReviewsByMemberId(memberId);
+    res.status(200).json({ success: true, reviews });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Server error." });
+  }
+};
+
+module.exports = { createReview, getMyReviews };
