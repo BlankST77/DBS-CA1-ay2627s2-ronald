@@ -1,6 +1,7 @@
 -- CRUD (comment)
 
--- Create new comment, create_comment
+-- Only members other than the review author can start a thread.
+-- On their own review, the author may reply only to another member's comment.
 CREATE OR REPLACE FUNCTION public.create_comment(
     p_member_id INTEGER,
     p_review_id INTEGER,

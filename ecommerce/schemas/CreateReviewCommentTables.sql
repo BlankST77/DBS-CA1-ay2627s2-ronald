@@ -19,7 +19,7 @@
 -- author exist (con)
 -- unique pair for identification (con)
 -- check if a reply exist in same review (con)
--- prevent a commenter commenting on their own comment (con)
+-- prevent a comment from being its own parent (con)
 -- prevent white space comment (con)
 
 DROP TABLE IF EXISTS public.review CASCADE;
@@ -65,7 +65,7 @@ CREATE TABLE public.comment (
     -- Require reply's parent to exist in the same review
     CONSTRAINT fk_comment_parent_id FOREIGN KEY (review_id, parent_comment_id) REFERENCES public.comment(review_id, id),
 
-    -- To prevent a commenter commenting on their own comment
+    -- A top-level comment has no parent. A reply must point to a different comment.
     CONSTRAINT check_comment_parent CHECK (parent_comment_id IS NULL OR parent_comment_id <> id),
 
     -- An active comment must contain at least one non-whitespace character.
