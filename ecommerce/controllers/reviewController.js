@@ -1,4 +1,5 @@
 const reviewModel = require("../models/reviewModel");
+const handleDatabaseError = require("../utils/handleDatabaseError");
 
 const createReview = async (req, res) => {
   try {
@@ -24,8 +25,7 @@ const createReview = async (req, res) => {
     );
     res.status(201).json({ success: true, message: "Review created.", review });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    return handleDatabaseError(err, res);
   }
 };
 
@@ -39,8 +39,7 @@ const getMyReviews = async (req, res) => {
     const reviews = await reviewModel.getReviewsByMemberId(memberId);
     res.status(200).json({ success: true, reviews });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    return handleDatabaseError(err, res);
   }
 };
 
@@ -78,8 +77,7 @@ const updateReview = async (req, res) => {
     );
     res.status(200).json({ success: true, message: "Review updated.", review });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    return handleDatabaseError(err, res);
   }
 };
 
@@ -102,8 +100,7 @@ const deleteReview = async (req, res) => {
       reviewId: deletedReviewId,
     });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    return handleDatabaseError(err, res);
   }
 };
 
