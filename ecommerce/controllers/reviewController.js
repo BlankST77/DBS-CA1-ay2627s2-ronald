@@ -44,6 +44,11 @@ const getMyReviews = async (req, res) => {
   }
 };
 
+const isValidReviewId = (reviewId) => {
+  // Review IDs use PostgreSQL's positive SERIAL range.
+  return /^[1-9]\d*$/.test(reviewId) && Number(reviewId) <= 2147483647;
+};
+
 const updateReview = async (req, res) => {
   try {
     if (!req.user || !req.user.id) {
@@ -54,8 +59,7 @@ const updateReview = async (req, res) => {
     const reviewId = Number(req.params.reviewId);
     const { rating, reviewText } = req.body || {};
 
-    // Review IDs use PostgreSQL's positive SERIAL range.
-    if (!/^[1-9]\d*$/.test(req.params.reviewId) || reviewId > 2147483647) {
+    if (!isValidReviewId(req.params.reviewId)) {
       return res.status(400).json({ success: false, message: "Invalid review ID." });
     }
 
@@ -79,4 +83,28 @@ const updateReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, getMyReviews, updateReview };
+const deleteReview = async (req, res) => {
+  try {
+    if (!req.user || !req.user.id) {
+      return res.status(401).json({ success: false, message: "Please sign in." });
+    }
+
+    if (!isValidReviewId(req.params.reviewId)) {
+      return res.status(400).json({ success: false, message: "Invalid review ID." });
+    }
+
+    const memberId = req.user.id;
+    const reviewId = Number(req.params.reviewId);
+    const deletedReviewId = await reviewModel.deleteReview(memberId, reviewId);
+    res.status(200).json({
+      success: true,
+      message: "Review deleted.",
+      reviewId: deletedReviewId,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Server error." });
+  }
+};
+
+module.exports = { createReview, getMyReviews, updateReview, deleteReview };
