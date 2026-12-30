@@ -39,6 +39,7 @@ h1 {
 }
 
 .review-fields input,
+.review-fields select,
 .review-fields textarea {
   display: block;
   box-sizing: border-box;
@@ -112,6 +113,16 @@ h1 {
 .review button:focus-visible {
   outline: 2px solid black;
   outline-offset: 2px;
+}
+
+.update-page {
+  width: 32rem;
+}
+
+@media (min-width: 401px) {
+  .update-page .review-fields {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1.45fr);
+  }
 }
 
 @media (max-width: 400px) {
