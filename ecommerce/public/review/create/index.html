@@ -13,13 +13,29 @@
 
     <form id="reviewForm" method="post">
       <div class="review-fields">
-        <div>
+        <div class="product-picker" id="productPicker">
           <label for="productId">Product Id</label>
-          <input id="productId" name="productId" type="text" readonly/>
+          <button type="button" id="productId" name="productId" disabled
+                  aria-expanded="false" aria-controls="productDropdown">
+            <span id="selectedProduct"></span>
+          </button>
+          <div id="productDropdown" hidden>
+            <input type="search" id="productSearch" autocomplete="off"
+                   aria-label="Search by product ID or name" placeholder="Search by ID or name"/>
+            <div id="productResults"></div>
+            <div id="noProducts" role="status" hidden>No products found.</div>
+          </div>
         </div>
         <div>
           <label for="rating">Rating</label>
-          <input id="rating" name="rating" type="number" min="1" max="5" step="1" required/>
+          <select id="rating" name="rating" required>
+            <option value="">Select rating</option>
+            <option value="1">1 ⭐</option>
+            <option value="2">2 ⭐⭐</option>
+            <option value="3">3 ⭐⭐⭐</option>
+            <option value="4">4 ⭐⭐⭐⭐</option>
+            <option value="5">5 ⭐⭐⭐⭐⭐</option>
+          </select>
         </div>
         <div>
           <label for="reviewText">Review Text</label>

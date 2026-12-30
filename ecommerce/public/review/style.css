@@ -50,6 +50,74 @@ h1 {
   resize: vertical;
 }
 
+/* The search box stays above the scrolling product list. */
+.product-picker {
+  position: relative;
+}
+
+#productId {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1.45em;
+  padding: 1px 4px;
+  background: white;
+  border: 1px solid gray;
+}
+
+#selectedProduct {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#productId::after {
+  content: "";
+  margin: 0 2px 3px 6px;
+  padding: 2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+#productDropdown {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(19rem, 100vw - 5rem);
+  min-width: 100%;
+  padding: 3px;
+  background: white;
+  border: 1px solid gray;
+  font: 13.333px Arial, sans-serif;
+}
+
+#productResults {
+  max-height: min(18rem, 45vh);
+  overflow-y: auto;
+}
+
+#productResults button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: white;
+  padding: 4px;
+  text-align: left;
+}
+
+#productResults button:hover,
+#productResults button:focus {
+  background: Highlight;
+  color: HighlightText;
+}
+
+#noProducts {
+  padding: 4px;
+}
+
 .message {
   margin-top: 10px;
 }
@@ -170,6 +238,11 @@ h1 {
 }
 
 @media (min-width: 401px) {
+  .create-review .review-fields {
+    /* Keep all five stars visible and give product names more room. */
+    grid-template-columns: minmax(0, 1.4fr) 7.5rem minmax(0, 1fr);
+  }
+
   .update-page .review-fields {
     /* Leave enough room for the Select rating prompt. */
     grid-template-columns: minmax(0, 1.55fr) minmax(6.75rem, 1fr) minmax(0, 1.45fr);
