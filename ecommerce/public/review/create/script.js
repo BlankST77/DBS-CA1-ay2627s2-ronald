@@ -1,4 +1,3 @@
-// TODO: Implement the code to delete a review and its associated comments
 document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("token");
   if (!token) {
@@ -8,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const username = localStorage.getItem("username") || "User";
   document.getElementById("navUsername").textContent = username;
+  document.getElementById("reviewForm").addEventListener("submit", submitReview);
   loadSelectedProduct(token);
 });
 
@@ -49,7 +49,57 @@ async function loadSelectedProduct(token) {
     // Keep the displayed product even if another tab changes the catalogue selection.
     form.dataset.productId = productId;
     form.hidden = false;
+    document.getElementById("submitBtn").disabled = false;
   } catch (err) {
     showProductError("Unable to load the selected product. Please try again.");
+  }
+}
+
+async function submitReview(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const submitBtn = document.getElementById("submitBtn");
+  const message = document.getElementById("message");
+  if (submitBtn.disabled || !form.dataset.productId) {
+    return;
+  }
+
+  const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "/auth/login";
+    return;
+  }
+
+  const productId = Number(form.dataset.productId);
+  const rating = Number(document.getElementById("rating").value);
+  const reviewText = document.getElementById("reviewText").value;
+
+  submitBtn.disabled = true;
+  message.textContent = "Submitting review...";
+
+  try {
+    const response = await fetch("/api/reviews", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ productId, rating, reviewText }),
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      message.textContent = "Unable to submit your review.";
+      return;
+    }
+
+    form.hidden = true;
+    message.textContent = "Review submitted successfully.";
+    document.getElementById("myReviewsLink").hidden = false;
+  } catch (err) {
+    message.textContent = "Unable to submit your review. Please try again.";
+  } finally {
+    submitBtn.disabled = form.hidden;
   }
 }
