@@ -96,6 +96,7 @@ async function submitReview(event) {
     }
 
     form.hidden = true;
+    message.className = "message success";
     message.textContent = "Review submitted successfully.";
     document.getElementById("myReviewsLink").hidden = false;
   } catch (err) {

@@ -1,0 +1,157 @@
+/* Shared review pages use the catalogue's navigation, colours and footer. */
+.page-header {
+  text-align: center;
+  line-height: 1.4;
+}
+
+.review-panel {
+  flex: none;
+  width: calc(100% - 32px);
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 76, 117, 0.08);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.review-panel h2 {
+  color: #52667a;
+  font-size: 0.9rem;
+}
+
+.review-panel .stats-bar {
+  padding: 4px 0 16px;
+  color: #0f4c75;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.review-panel a {
+  color: #125e91;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* Form fields */
+.review-form .form-group {
+  margin-bottom: 22px;
+}
+
+.review-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: #183b56;
+  font-weight: 600;
+}
+
+.form-hint {
+  margin-bottom: 8px;
+  color: #52667a;
+  font-size: 0.9rem;
+}
+
+.review-form select,
+.review-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #8296a9;
+  border-radius: 8px;
+  color: #243b53;
+  font: inherit;
+}
+
+.review-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Messages and actions */
+.review-panel .message {
+  background: #eaf4fc;
+  color: #0f4c75;
+}
+
+.review-panel .message.success {
+  background: #e2f5ec;
+  color: #14583d;
+  border: 1px solid #98d5b9;
+}
+
+.review-panel .message.error {
+  background: #fff1f0;
+  color: #8c2020;
+  border: 1px solid #e4aaa5;
+}
+
+.review-form .btn-review {
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+.review-form .btn-review:disabled {
+  background: #536a7f;
+  cursor: wait;
+  transform: none;
+  opacity: 1;
+}
+
+.review-panel :focus-visible,
+.review-form select:focus {
+  outline: 3px solid #1b6ca8;
+  outline-offset: 3px;
+}
+
+.nav-welcome {
+  overflow-wrap: anywhere;
+}
+
+.nav-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.footer {
+  margin-top: auto;
+}
+
+/* Let the navigation wrap instead of squeezing the form on small screens. */
+@media (max-width: 720px) {
+  .navbar {
+    position: static;
+    height: auto;
+    padding: 12px 16px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    max-width: 100%;
+  }
+
+  .nav-welcome {
+    width: 100%;
+    text-align: center;
+  }
+
+  .page-header {
+    padding: 24px 16px;
+  }
+
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .review-panel {
+    margin: 20px auto;
+    padding: 20px 16px;
+  }
+}
