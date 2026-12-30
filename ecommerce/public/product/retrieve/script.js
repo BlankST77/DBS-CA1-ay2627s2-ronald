@@ -78,13 +78,15 @@ function renderProducts(products) {
           <span class="product-type-badge">${p.productType || "Bottle"}</span>
         </div>
         <div class="product-body">
-          <div class="product-name">${p.name}</div>
+          <div class="product-name" id="product-name-${p.id}">${p.name}</div>
           <div class="product-description">${p.description || "No description available."}</div>
           <div class="product-country">🌏 Made in ${p.country || "N/A"}</div>
           <div class="product-meta">
             <span class="product-price">S$${parseFloat(p.unitPrice).toFixed(2)}</span>
             <span class="product-stock ${stockClass}">${stockLabel}</span>
           </div>
+          <a class="view-product" href="/product/retrieve/?productId=${p.id}"
+             aria-describedby="product-name-${p.id}">View product</a>
           <button class="btn-review" onclick="goToReview(${p.id})">
             ✍️ Write a Review
           </button>
