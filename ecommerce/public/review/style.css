@@ -110,18 +110,35 @@ h1 {
   margin-left: 4px;
 }
 
-.review button:focus-visible {
+.review button:focus-visible,
+.update-page :focus-visible {
   outline: 2px solid black;
   outline-offset: 2px;
 }
 
+/* Update Review */
 .update-page {
   width: 32rem;
+  padding-top: 2px;
+}
+
+.update-page h1 {
+  font-size: 1.375rem;
+}
+
+.update-page button {
+  display: block;
+}
+
+.update-page #message:not(:empty) {
+  margin: 8px 0 4px;
+  line-height: 1.3;
 }
 
 @media (min-width: 401px) {
   .update-page .review-fields {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1.45fr);
+    /* Leave enough room for the Select rating prompt. */
+    grid-template-columns: minmax(0, 1.55fr) minmax(6.75rem, 1fr) minmax(0, 1.45fr);
   }
 }
 
