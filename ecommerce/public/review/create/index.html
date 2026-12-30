@@ -26,11 +26,12 @@
 
   <main class="main-content">
     <h2>Selected product</h2>
-    <p id="productName" class="stats-bar">No product selected.</p>
+    <p id="productName" class="stats-bar">Loading product...</p>
+    <a id="catalogueLink" href="/product/retrieve/" hidden>Choose a product from the catalogue</a>
 
     <div id="message" role="status" aria-live="polite"></div>
 
-    <form id="reviewForm" method="post">
+    <form id="reviewForm" method="post" hidden>
       <div class="form-group">
         <label for="rating">Rating</label>
         <select id="rating" name="rating" class="filter-select" required>
