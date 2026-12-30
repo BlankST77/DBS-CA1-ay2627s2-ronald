@@ -326,3 +326,54 @@ body {
 
 .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
 .no-results h3 { font-size: 1.1rem; margin-bottom: 6px; color: #555; }
+
+/* Single product view */
+.detail-view {
+  background: white;
+  color: black;
+  font-family: "Courier New", monospace;
+}
+
+.detail-view .navbar,
+.detail-view .page-header,
+.detail-view .footer {
+  display: none;
+}
+
+#productDetail {
+  padding: 16px 24px;
+}
+
+#productHeading,
+#reviewsHeading {
+  font-size: 1.25rem;
+}
+
+.product-table-wrapper {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.product-table {
+  width: 100%;
+}
+
+.product-table,
+.product-table th,
+.product-table td {
+  border: 1px solid #808080;
+}
+
+.product-table th {
+  white-space: nowrap;
+}
+
+.product-table td {
+  padding: 4px;
+  font-family: "Times New Roman", serif;
+}
+
+#reviewsHeading {
+  margin: 32px 0;
+  text-align: center;
+}

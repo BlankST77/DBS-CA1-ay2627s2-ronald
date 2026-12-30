@@ -9,6 +9,16 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.href = "/auth/login";
     return;
   }
+
+  const productId = new URLSearchParams(window.location.search).get("productId");
+  if (productId) {
+    document.body.classList.add("detail-view");
+    document.title = "Retrieve Single Product";
+    document.getElementById("catalogue").hidden = true;
+    document.getElementById("productDetail").hidden = false;
+    return;
+  }
+
   loadProducts();
 });
 

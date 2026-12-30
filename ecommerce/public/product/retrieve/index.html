@@ -30,8 +30,8 @@
     </div>
   </div>
 
-  <!-- Main Content -->
-  <main class="main-content">
+  <!-- Product catalogue -->
+  <main id="catalogue" class="main-content">
 
     <!-- Search & Filter Bar -->
     <div class="filter-bar">
@@ -79,6 +79,44 @@
       <div class="product-card skeleton"></div>
     </div>
 
+  </main>
+
+  <!-- Single product -->
+  <main id="productDetail" hidden>
+    <h1 id="productHeading">Retrieve Single Product</h1>
+    <div id="productMessage" role="status"></div>
+
+    <div class="product-table-wrapper">
+      <table class="product-table" aria-labelledby="productHeading">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Unit Price</th>
+            <th scope="col">Country</th>
+            <th scope="col">Product Type</th>
+            <th scope="col">Image</th>
+            <th scope="col">Manufactured On</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="productName"></td>
+            <td id="productDescription"></td>
+            <td id="productPrice"></td>
+            <td id="productCountry"></td>
+            <td id="productType"></td>
+            <td id="productImage"></td>
+            <td id="manufacturedOn"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section aria-labelledby="reviewsHeading">
+      <h2 id="reviewsHeading">Reviews For This Product</h2>
+      <div id="productReviews"></div>
+    </section>
   </main>
 
   <footer class="footer">
