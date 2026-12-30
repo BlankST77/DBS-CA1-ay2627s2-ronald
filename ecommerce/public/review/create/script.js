@@ -5,19 +5,21 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const username = localStorage.getItem("username") || "User";
-  document.getElementById("navUsername").textContent = username;
   document.getElementById("reviewForm").addEventListener("submit", submitReview);
   loadSelectedProduct(token);
 });
 
 function showProductError(message) {
-  document.getElementById("productName").textContent = message;
+  document.getElementById("message").textContent = message;
   document.getElementById("catalogueLink").hidden = false;
 }
 
 async function loadSelectedProduct(token) {
-  const productId = localStorage.getItem("selectedProductId");
+  const productId = new URLSearchParams(window.location.search).get("productId");
+  if (!productId) {
+    return;
+  }
+
   if (!/^[1-9]\d*$/.test(productId) || Number(productId) > 2147483647) {
     showProductError("No valid product selected.");
     return;
@@ -44,11 +46,8 @@ async function loadSelectedProduct(token) {
       return;
     }
 
-    document.getElementById("productName").textContent = data.product.name;
-    const form = document.getElementById("reviewForm");
-    // Keep the displayed product even if another tab changes the catalogue selection.
-    form.dataset.productId = productId;
-    form.hidden = false;
+    document.getElementById("productName").textContent = " for " + data.product.name;
+    document.getElementById("productId").value = data.product.id;
     document.getElementById("submitBtn").disabled = false;
   } catch (err) {
     showProductError("Unable to load the selected product. Please try again.");
@@ -61,7 +60,8 @@ async function submitReview(event) {
   const form = event.currentTarget;
   const submitBtn = document.getElementById("submitBtn");
   const message = document.getElementById("message");
-  if (submitBtn.disabled || !form.dataset.productId) {
+  const productId = Number(document.getElementById("productId").value);
+  if (submitBtn.disabled || !productId) {
     return;
   }
 
@@ -71,7 +71,6 @@ async function submitReview(event) {
     return;
   }
 
-  const productId = Number(form.dataset.productId);
   const rating = Number(document.getElementById("rating").value);
   const reviewText = document.getElementById("reviewText").value;
 

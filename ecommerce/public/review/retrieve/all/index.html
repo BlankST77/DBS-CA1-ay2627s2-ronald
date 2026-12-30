@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Retrieve All My Reviews</title>
+  <link rel="stylesheet" href="/review/style.css"/>
+</head>
+<body>
+  <main class="my-reviews">
+    <h1>Retrieve All My Reviews</h1>
+    <p id="loadingMessage" role="status">Loading your reviews...</p>
+    <p id="errorMessage" class="error" role="alert" hidden></p>
+
+    <div id="emptyState" role="status" hidden>
+      <p>You haven't reviewed any products yet.</p>
+      <a href="/product/retrieve/">Choose a product to review</a>
+    </div>
+
+    <section id="reviewList" aria-label="Your product reviews" hidden></section>
+
+    <template id="reviewTemplate">
+      <article class="review">
+        <h2>Review ID: <span class="review-id"></span></h2>
+        <p>Product Name: <span class="product-name"></span></p>
+        <p>Rating: <span class="stars" role="img"></span></p>
+        <p>Review Text: <span class="review-text"></span></p>
+        <p>Last Updated: <time></time></p>
+        <button type="button" class="update-review">Update</button>
+        <button type="button" class="delete-review">Delete</button>
+      </article>
+    </template>
+  </main>
+
+  <script src="/review/retrieve/all/script.js"></script>
+</body>
+</html>

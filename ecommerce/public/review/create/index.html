@@ -3,63 +3,35 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Write a Review - HydroMax Shop</title>
-  <link rel="stylesheet" href="/product/retrieve/style.css"/>
+  <title>Create Review</title>
   <link rel="stylesheet" href="/review/style.css"/>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="nav-icon" aria-hidden="true">💧</span>
-      <span>HydroMax Shop</span>
-    </div>
-    <div class="nav-links">
-      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
-      <a href="/product/retrieve/" class="nav-link">All Products</a>
-      <a href="/review/retrieve/all/" class="nav-link">My Reviews</a>
-    </div>
-  </nav>
-
-  <header class="page-header">
-    <h1>Write a Review</h1>
-    <p>You can review each product once after your order is completed.</p>
-  </header>
-
-  <main class="main-content review-panel">
-    <h2>Selected product</h2>
-    <p id="productName" class="stats-bar">Loading product...</p>
+  <main class="create-review">
+    <h1>Create Review<span id="productName"></span></h1>
     <a id="catalogueLink" href="/product/retrieve/" hidden>Choose a product from the catalogue</a>
+
+    <form id="reviewForm" method="post">
+      <div class="review-fields">
+        <div>
+          <label for="productId">Product Id</label>
+          <input id="productId" name="productId" type="text" readonly/>
+        </div>
+        <div>
+          <label for="rating">Rating</label>
+          <input id="rating" name="rating" type="number" min="1" max="5" step="1" required/>
+        </div>
+        <div>
+          <label for="reviewText">Review Text</label>
+          <textarea id="reviewText" name="reviewText" rows="2" maxlength="1000" required></textarea>
+        </div>
+      </div>
+      <button type="submit" id="submitBtn" disabled>Create</button>
+    </form>
 
     <div id="message" role="status" aria-live="polite"></div>
     <a id="myReviewsLink" href="/review/retrieve/all/" hidden>View My Reviews</a>
-
-    <form id="reviewForm" class="review-form" method="post" hidden>
-      <div class="form-group">
-        <label for="rating">Rating</label>
-        <select id="rating" name="rating" class="filter-select" required>
-          <option value="">Select a rating</option>
-          <option value="1">1 star</option>
-          <option value="2">2 stars</option>
-          <option value="3">3 stars</option>
-          <option value="4">4 stars</option>
-          <option value="5">5 stars</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="reviewText">Your review</label>
-        <p id="reviewHint" class="form-hint">Describe your experience in up to 1,000 characters.</p>
-        <textarea id="reviewText" name="reviewText" rows="6" maxlength="1000"
-                  aria-describedby="reviewHint" required></textarea>
-      </div>
-
-      <button type="submit" id="submitBtn" class="btn-review" disabled>Submit Review</button>
-    </form>
   </main>
-
-  <footer class="footer">
-    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
-  </footer>
 
   <script src="/review/create/script.js"></script>
 </body>

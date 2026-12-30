@@ -1,157 +1,96 @@
-/* Shared review pages use the catalogue's navigation, colours and footer. */
-.page-header {
+/* Review examples on pages 7 and 8 of the brief. */
+main {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 10px 16px 20px;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, label {
+  font-family: "Courier New", monospace;
+}
+
+h1 {
+  margin: 0 0 1em;
+  font-size: 1.5rem;
+}
+
+.create-review {
+  width: 35rem;
+}
+
+.create-review h1 {
+  margin: 6px 0 14px;
+  font-family: "Times New Roman", serif;
+  font-size: clamp(1.125rem, 4.25vw, 1.5rem);
   text-align: center;
-  line-height: 1.4;
 }
 
-.review-panel {
-  flex: none;
-  width: calc(100% - 32px);
-  max-width: 640px;
-  margin: 32px auto;
-  padding: 32px;
-  background: #fff;
-  border: 1px solid #dce5ef;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(15, 76, 117, 0.08);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+.review-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 16px 10px;
 }
 
-.review-panel h2 {
-  color: #52667a;
-  font-size: 0.9rem;
-}
-
-.review-panel .stats-bar {
-  padding: 4px 0 16px;
-  color: #0f4c75;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.review-panel a {
-  color: #125e91;
-  font-weight: 600;
-  text-underline-offset: 3px;
-}
-
-/* Form fields */
-.review-form .form-group {
-  margin-bottom: 22px;
-}
-
-.review-form label {
+.review-fields label {
   display: block;
-  margin-bottom: 6px;
-  color: #183b56;
-  font-weight: 600;
+  font-size: clamp(0.75rem, 2.6vw, 0.9rem);
 }
 
-.form-hint {
-  margin-bottom: 8px;
-  color: #52667a;
-  font-size: 0.9rem;
-}
-
-.review-form select,
-.review-form textarea {
+.review-fields input,
+.review-fields textarea {
   display: block;
+  box-sizing: border-box;
   width: 100%;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid #8296a9;
-  border-radius: 8px;
-  color: #243b53;
-  font: inherit;
 }
 
-.review-form textarea {
+.review-fields textarea {
   resize: vertical;
-  min-height: 120px;
 }
 
-/* Messages and actions */
-.review-panel .message {
-  background: #eaf4fc;
-  color: #0f4c75;
+.message {
+  margin-top: 10px;
 }
 
-.review-panel .message.success {
-  background: #e2f5ec;
-  color: #14583d;
-  border: 1px solid #98d5b9;
+.error {
+  color: #a00000;
 }
 
-.review-panel .message.error {
-  background: #fff1f0;
-  color: #8c2020;
-  border: 1px solid #e4aaa5;
+.my-reviews {
+  width: 24rem;
+  padding: 2px 8px 4px;
 }
 
-.review-form .btn-review {
-  min-height: 46px;
+.my-reviews h1 {
+  font-size: 1.25rem;
+}
+
+.review {
+  border-bottom: 1px solid black;
+}
+
+.review h2 {
   font-size: 1rem;
+  text-decoration: underline;
+  margin: 1em 0 1.5em;
 }
 
-.review-form .btn-review:disabled {
-  background: #536a7f;
-  cursor: wait;
-  transform: none;
-  opacity: 1;
+.review p {
+  margin: 10px 0;
 }
 
-.review-panel :focus-visible,
-.review-form select:focus {
-  outline: 3px solid #1b6ca8;
-  outline-offset: 3px;
+.stars {
+  margin-left: 1em;
+  color: #ffc233;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  -webkit-text-stroke: 1px black;
 }
 
-.nav-welcome {
-  overflow-wrap: anywhere;
-}
-
-.nav-link:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-}
-
-.footer {
-  margin-top: auto;
-}
-
-/* Let the navigation wrap instead of squeezing the form on small screens. */
-@media (max-width: 720px) {
-  .navbar {
-    position: static;
-    height: auto;
-    padding: 12px 16px;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-    max-width: 100%;
-  }
-
-  .nav-welcome {
-    width: 100%;
-    text-align: center;
-  }
-
-  .page-header {
-    padding: 24px 16px;
-  }
-
-  .page-header h1 {
-    font-size: 1.6rem;
-  }
-
-  .review-panel {
-    margin: 20px auto;
-    padding: 20px 16px;
+@media (max-width: 400px) {
+  .review-fields {
+    grid-template-columns: 1fr;
+    margin: 0 0 10px;
   }
 }
