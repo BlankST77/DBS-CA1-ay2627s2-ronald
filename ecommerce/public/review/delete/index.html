@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Review</title>
+  <link rel="stylesheet" href="/review/style.css"/>
+</head>
+<body>
+  <main class="delete-page">
+    <h1>Delete Review</h1>
+
+    <div class="review-fields">
+      <div>
+        <label for="reviewId">Review Id</label>
+        <input id="reviewId" name="reviewId" type="text" readonly/>
+      </div>
+    </div>
+    <button type="button" id="deleteBtn" disabled>Delete</button>
+
+    <div id="message" role="status" aria-live="polite"></div>
+    <a id="myReviewsLink" href="/review/retrieve/all/" hidden>Back to My Reviews</a>
+
+    <dialog id="deleteDialog" aria-labelledby="deleteWarning">
+      <form method="dialog">
+        <p id="deleteWarning">Delete this review and all its comments and replies?</p>
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="delete">Delete</button>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="/review/delete/script.js"></script>
+</body>
+</html>
