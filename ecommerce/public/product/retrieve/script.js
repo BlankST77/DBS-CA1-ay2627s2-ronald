@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.title = "Retrieve Single Product";
     document.getElementById("catalogue").hidden = true;
     document.getElementById("productDetail").hidden = false;
+    loadProductDetail(productId, token);
     return;
   }
 
@@ -138,4 +139,65 @@ function showError(msg) {
   const el = document.getElementById("message");
   el.textContent = msg;
   el.className = "message error";
+}
+
+function showProductError(message) {
+  document.getElementById("productMessage").textContent = message;
+  document.getElementById("catalogueLink").hidden = false;
+}
+
+async function loadProductDetail(productId, token) {
+  if (!/^[1-9]\d*$/.test(productId) || Number(productId) > 2147483647) {
+    showProductError("Invalid product ID.");
+    return;
+  }
+
+  try {
+    const response = await fetch(`/api/product/retrieve/${productId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      window.location.href = "/auth/login";
+      return;
+    }
+
+    const data = await response.json();
+    if (!response.ok || !data.success || data.product?.id !== Number(productId)) {
+      showProductError(data.message || "Product not found.");
+      return;
+    }
+
+    renderProductDetail(data.product);
+    document.getElementById("productMessage").textContent = "";
+    document.getElementById("productTable").hidden = false;
+    document.getElementById("reviewsSection").hidden = false;
+  } catch (err) {
+    showProductError("Unable to load this product. Please try again.");
+  }
+}
+
+function renderProductDetail(product) {
+  document.getElementById("productName").textContent = product.name || "N/A";
+  document.getElementById("productDescription").textContent = product.description || "N/A";
+  document.getElementById("productPrice").textContent = Number(product.unitPrice).toFixed(2);
+  document.getElementById("productCountry").textContent = product.country || "N/A";
+  document.getElementById("productType").textContent = product.productType || "N/A";
+
+  const image = document.getElementById("productImage");
+  image.alt = product.name || "Product";
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = "/images/product.png";
+  };
+  image.src = product.imageUrl || "/images/product.png";
+
+  const manufacturedOn = document.getElementById("manufacturedOn");
+  if (product.manufacturedOn) {
+    const date = new Date(product.manufacturedOn);
+    const time = date.toLocaleTimeString("en-US", { hour12: true });
+    manufacturedOn.textContent = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}, ${time}`;
+  } else {
+    manufacturedOn.textContent = "N/A";
+  }
 }

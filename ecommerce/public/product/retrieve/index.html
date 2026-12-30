@@ -84,9 +84,10 @@
   <!-- Single product -->
   <main id="productDetail" hidden>
     <h1 id="productHeading">Retrieve Single Product</h1>
-    <div id="productMessage" role="status"></div>
+    <div id="productMessage" role="status">Loading product...</div>
+    <a id="catalogueLink" href="/product/retrieve/" hidden>Back to All Products</a>
 
-    <div class="product-table-wrapper">
+    <div id="productTable" class="product-table-wrapper" hidden>
       <table class="product-table" aria-labelledby="productHeading">
         <thead>
           <tr>
@@ -106,14 +107,14 @@
             <td id="productPrice"></td>
             <td id="productCountry"></td>
             <td id="productType"></td>
-            <td id="productImage"></td>
+            <td><img id="productImage" alt="" width="100" height="100"/></td>
             <td id="manufacturedOn"></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <section aria-labelledby="reviewsHeading">
+    <section id="reviewsSection" aria-labelledby="reviewsHeading" hidden>
       <h2 id="reviewsHeading">Reviews For This Product</h2>
       <div id="productReviews"></div>
     </section>
