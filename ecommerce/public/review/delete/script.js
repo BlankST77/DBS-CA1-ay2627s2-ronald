@@ -56,8 +56,62 @@ async function loadSelectedReview(token) {
       dialog.returnValue = "cancel";
       dialog.showModal();
     });
+
+    dialog.addEventListener("close", () => {
+      if (dialog.returnValue === "delete") {
+        deleteReview(review.id);
+      }
+    });
+
     deleteBtn.disabled = false;
   } catch (err) {
     showReviewError("Unable to load your review. Please try again.");
   }
+}
+
+async function deleteReview(reviewId) {
+  const deleteBtn = document.getElementById("deleteBtn");
+  if (deleteBtn.disabled) {
+    return;
+  }
+
+  const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "/auth/login";
+    return;
+  }
+
+  deleteBtn.disabled = true;
+  const message = document.getElementById("message");
+  message.className = "message";
+  message.textContent = "Deleting review...";
+
+  try {
+    const response = await fetch(`/api/reviews/${reviewId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      window.location.href = "/auth/login";
+      return;
+    }
+
+    if (response.status === 404) {
+      showReviewError("This review is no longer in My Reviews.");
+      return;
+    }
+
+    const data = await response.json();
+    if (response.ok && data.success) {
+      window.location.replace("/review/retrieve/all/");
+      return;
+    }
+
+    showReviewError(data.message || "Unable to delete your review. Please try again.");
+  } catch (err) {
+    showReviewError("Could not confirm deletion. Check My Reviews before trying again.");
+  }
+
+  deleteBtn.disabled = false;
 }
