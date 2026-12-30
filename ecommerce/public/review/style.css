@@ -111,7 +111,8 @@ h1 {
 }
 
 .review button:focus-visible,
-.update-page :focus-visible {
+.update-page :focus-visible,
+.delete-page :focus-visible {
   outline: 2px solid black;
   outline-offset: 2px;
 }
@@ -130,18 +131,42 @@ h1 {
   display: block;
 }
 
-.update-page #message:not(:empty) {
+.update-page #message:not(:empty),
+.delete-page #message:not(:empty) {
   margin: 8px 0 4px;
   line-height: 1.3;
 }
 
 /* Delete Review */
 .delete-page {
-  width: 17rem;
+  width: 16.5rem;
+  padding-top: 4px;
 }
 
 .delete-page .review-fields {
   grid-template-columns: 1fr;
+  margin-bottom: 12px;
+}
+
+.delete-page .review-fields label {
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.delete-page dialog {
+  box-sizing: border-box;
+  width: 24rem;
+  max-width: calc(100% - 32px);
+  padding: 16px;
+}
+
+.delete-page dialog p {
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.delete-page dialog button + button {
+  margin-left: 8px;
 }
 
 @media (min-width: 401px) {
