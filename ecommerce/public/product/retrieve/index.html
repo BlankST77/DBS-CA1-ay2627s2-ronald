@@ -117,6 +117,16 @@
     <section id="reviewsSection" aria-labelledby="reviewsHeading" hidden>
       <h2 id="reviewsHeading">Reviews For This Product</h2>
       <div id="productReviews"></div>
+
+      <template id="productReviewTemplate">
+        <article class="product-review">
+          <h3>Member Username: <span class="member-username"></span></h3>
+          <p>Rating: <span class="stars" role="img"></span></p>
+          <p>Review Text: <span class="review-text"></span></p>
+          <p>Last Updated: <time></time></p>
+          <div class="comments"></div>
+        </article>
+      </template>
     </section>
   </main>
 

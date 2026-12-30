@@ -169,6 +169,7 @@ async function loadProductDetail(productId, token) {
     }
 
     renderProductDetail(data.product);
+    renderProductReviews(data.reviews);
     document.getElementById("productMessage").textContent = "";
     document.getElementById("productTable").hidden = false;
     document.getElementById("reviewsSection").hidden = false;
@@ -192,12 +193,50 @@ function renderProductDetail(product) {
   };
   image.src = product.imageUrl || "/images/product.png";
 
-  const manufacturedOn = document.getElementById("manufacturedOn");
-  if (product.manufacturedOn) {
-    const date = new Date(product.manufacturedOn);
-    const time = date.toLocaleTimeString("en-US", { hour12: true });
-    manufacturedOn.textContent = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}, ${time}`;
-  } else {
-    manufacturedOn.textContent = "N/A";
+  document.getElementById("manufacturedOn").textContent = formatDateTime(product.manufacturedOn);
+}
+
+function formatDateTime(value) {
+  if (!value) return "N/A";
+
+  const date = new Date(value);
+  const time = date.toLocaleTimeString("en-US", { hour12: true });
+  return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}, ${time}`;
+}
+
+function renderProductReviews(reviews) {
+  const reviewList = document.getElementById("productReviews");
+  const template = document.getElementById("productReviewTemplate");
+  reviewList.replaceChildren();
+
+  if (!Array.isArray(reviews)) {
+    reviewList.textContent = "Unable to load reviews.";
+    return;
+  }
+
+  if (reviews.length === 0) {
+    reviewList.textContent = "No reviews for this product yet.";
+    return;
+  }
+
+  for (const review of reviews) {
+    const entry = template.content.cloneNode(true);
+    const article = entry.querySelector(".product-review");
+    article.dataset.reviewId = review.id;
+    article.dataset.memberId = review.memberId;
+
+    entry.querySelector(".member-username").textContent = review.memberUsername;
+    entry.querySelector(".review-text").textContent = review.reviewText;
+
+    const stars = entry.querySelector(".stars");
+    stars.textContent = "★".repeat(review.rating);
+    stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+
+    const time = entry.querySelector("time");
+    time.dateTime = review.updatedAt;
+    time.textContent = formatDateTime(review.updatedAt);
+
+    entry.querySelector(".comments").id = `comments-${review.id}`;
+    reviewList.appendChild(entry);
   }
 }
