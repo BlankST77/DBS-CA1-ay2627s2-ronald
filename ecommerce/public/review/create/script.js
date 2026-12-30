@@ -67,7 +67,7 @@ async function submitReview(event) {
 
   const token = localStorage.getItem("token");
   if (!token) {
-    window.location.href = "/auth/login";
+    showReviewError("Please sign in again in another tab, then submit your review.");
     return;
   }
 
@@ -76,6 +76,7 @@ async function submitReview(event) {
   const reviewText = document.getElementById("reviewText").value;
 
   submitBtn.disabled = true;
+  message.className = "message";
   message.textContent = "Submitting review...";
 
   try {
@@ -90,7 +91,7 @@ async function submitReview(event) {
 
     const data = await response.json();
     if (!response.ok || !data.success) {
-      message.textContent = "Unable to submit your review.";
+      showReviewError(data.message || "Unable to submit your review. Please try again.");
       return;
     }
 
@@ -98,8 +99,16 @@ async function submitReview(event) {
     message.textContent = "Review submitted successfully.";
     document.getElementById("myReviewsLink").hidden = false;
   } catch (err) {
-    message.textContent = "Unable to submit your review. Please try again.";
+    showReviewError("Could not confirm your submission. Check My Reviews before trying again.");
   } finally {
-    submitBtn.disabled = form.hidden;
+    if (!form.hidden) {
+      submitBtn.disabled = false;
+    }
   }
+}
+
+function showReviewError(text) {
+  const message = document.getElementById("message");
+  message.className = "message error";
+  message.textContent = text;
 }
