@@ -69,6 +69,14 @@ function renderReviews(reviews, reviewList) {
     time.dateTime = review.updatedAt;
     time.textContent = formatReviewDate(review.updatedAt);
 
+    entry.querySelector(".update-review").addEventListener("click", () => {
+      window.location.href = `/review/update/?reviewId=${review.id}`;
+    });
+
+    entry.querySelector(".delete-review").addEventListener("click", () => {
+      window.location.href = `/review/delete/?reviewId=${review.id}`;
+    });
+
     reviewList.appendChild(entry);
   }
 }
