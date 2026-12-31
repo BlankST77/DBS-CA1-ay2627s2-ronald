@@ -34,15 +34,8 @@ function createComment(reviewId) {
   // TODO: Students to implement this function
 }
 
-// =============================================================
-// TODO: Implement this function to delete a comment
-// This function should:
-// 1. Read the comment ID from the form
-// 2. Send a DELETE request to /api/comment/delete
-// 3. Display a success or error message
-// =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
+function deleteComment(commentId, reviewId) {
+  // TODO: Confirm deletion, delete the comment and reload its review's thread.
 }
 
 async function loadProducts() {
@@ -283,14 +276,15 @@ function renderComments(container, comments) {
   }
 
   // Top-level comments have no parent.
-  renderCommentBranch(container, null, commentsByParent);
+  const currentMemberId = Number(localStorage.getItem("memberId"));
+  renderCommentBranch(container, null, commentsByParent, currentMemberId);
 
   if (!container.childElementCount) {
     container.textContent = "No comments yet.";
   }
 }
 
-function renderCommentBranch(container, parentId, commentsByParent) {
+function renderCommentBranch(container, parentId, commentsByParent, currentMemberId) {
   const comments = commentsByParent.get(parentId) || [];
 
   for (const comment of comments) {
@@ -302,13 +296,24 @@ function renderCommentBranch(container, parentId, commentsByParent) {
       const text = document.createElement("p");
       text.textContent = `${comment.memberUsername}: ${comment.commentText} (${formatDateTime(comment.createdAt)})`;
       entry.appendChild(text);
+
+      if (comment.memberId === currentMemberId) {
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-comment";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => {
+          deleteComment(comment.id, comment.reviewId);
+        });
+        entry.appendChild(deleteButton);
+      }
     }
 
     // Render replies first to check whether any descendants are still visible.
     if (commentsByParent.has(comment.id)) {
       const replies = document.createElement("div");
       replies.className = "replies";
-      renderCommentBranch(replies, comment.id, commentsByParent);
+      renderCommentBranch(replies, comment.id, commentsByParent, currentMemberId);
       if (replies.childElementCount) {
         if (comment.deletedAt) {
           const placeholder = document.createElement("p");
