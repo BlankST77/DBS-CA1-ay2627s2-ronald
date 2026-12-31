@@ -304,12 +304,18 @@ function renderCommentBranch(container, parentId, commentsByParent) {
       entry.appendChild(text);
     }
 
-    // Keep replies together even if the parent was deleted.
+    // Render replies first to check whether any descendants are still visible.
     if (commentsByParent.has(comment.id)) {
       const replies = document.createElement("div");
       replies.className = "replies";
       renderCommentBranch(replies, comment.id, commentsByParent);
       if (replies.childElementCount) {
+        if (comment.deletedAt) {
+          const placeholder = document.createElement("p");
+          placeholder.className = "deleted-comment";
+          placeholder.textContent = "Comment deleted";
+          entry.appendChild(placeholder);
+        }
         entry.appendChild(replies);
       }
     }

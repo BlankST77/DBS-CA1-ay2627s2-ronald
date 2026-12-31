@@ -440,6 +440,26 @@ body {
 
 .product-review .comments:not(:empty) {
   margin-top: 12px;
+  line-height: 1.4;
+}
+
+.comments .comment + .comment {
+  margin-top: 12px;
+}
+
+.comments .replies {
+  margin-top: 8px;
+  /* Indent each level, leaving at least 12rem for text in deep threads. */
+  padding-left: clamp(0px, 100% - 12rem, 5%);
+}
+
+.comments .comment > p {
+  white-space: pre-wrap;
+}
+
+.comments .deleted-comment {
+  color: #555;
+  font-style: italic;
 }
 
 @media (max-width: 480px) {
