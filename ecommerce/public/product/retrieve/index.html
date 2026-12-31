@@ -129,6 +129,14 @@
           <div class="comment-status" role="status"></div>
         </article>
       </template>
+
+      <template id="commentFormTemplate">
+        <form class="comment-form" method="post">
+          <label>Comment</label>
+          <textarea name="commentText" rows="2" maxlength="500" required></textarea>
+          <button type="submit" disabled>Post</button>
+        </form>
+      </template>
     </section>
   </main>
 

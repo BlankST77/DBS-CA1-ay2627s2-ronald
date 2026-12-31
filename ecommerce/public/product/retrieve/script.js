@@ -196,6 +196,7 @@ function formatDateTime(value) {
 function renderProductReviews(reviews) {
   const reviewList = document.getElementById("productReviews");
   const template = document.getElementById("productReviewTemplate");
+  const currentMemberId = Number(localStorage.getItem("memberId"));
   reviewList.replaceChildren();
 
   if (!Array.isArray(reviews)) {
@@ -227,6 +228,18 @@ function renderProductReviews(reviews) {
 
     entry.querySelector(".comments").id = `comments-${review.id}`;
     entry.querySelector(".comment-status").id = `comment-status-${review.id}`;
+
+    // Review authors can reply, but cannot start a thread on their own review.
+    if (currentMemberId > 0 && currentMemberId !== review.memberId) {
+      const formTemplate = document.getElementById("commentFormTemplate");
+      const form = formTemplate.content.querySelector("form").cloneNode(true);
+      const field = form.querySelector("textarea");
+      field.id = `comment-text-${review.id}`;
+      form.querySelector("label").htmlFor = field.id;
+      form.dataset.reviewId = review.id;
+      article.appendChild(form);
+    }
+
     reviewList.appendChild(entry);
     loadComments(review.id);
   }
