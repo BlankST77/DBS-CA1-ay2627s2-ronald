@@ -272,15 +272,50 @@ async function loadComments(reviewId) {
 function renderComments(container, comments) {
   container.replaceChildren();
 
+  // Group this review's comments without changing the order of siblings.
+  const commentsByParent = new Map();
   for (const comment of comments) {
-    if (comment.deletedAt) continue;
-
-    const entry = document.createElement("p");
-    entry.textContent = `${comment.memberUsername}: ${comment.commentText} (${formatDateTime(comment.createdAt)})`;
-    container.appendChild(entry);
+    const parentId = comment.parentCommentId;
+    if (!commentsByParent.has(parentId)) {
+      commentsByParent.set(parentId, []);
+    }
+    commentsByParent.get(parentId).push(comment);
   }
+
+  // Top-level comments have no parent.
+  renderCommentBranch(container, null, commentsByParent);
 
   if (!container.childElementCount) {
     container.textContent = "No comments yet.";
+  }
+}
+
+function renderCommentBranch(container, parentId, commentsByParent) {
+  const comments = commentsByParent.get(parentId) || [];
+
+  for (const comment of comments) {
+    const entry = document.createElement("div");
+    entry.className = "comment";
+    entry.dataset.commentId = comment.id;
+
+    if (!comment.deletedAt) {
+      const text = document.createElement("p");
+      text.textContent = `${comment.memberUsername}: ${comment.commentText} (${formatDateTime(comment.createdAt)})`;
+      entry.appendChild(text);
+    }
+
+    // Keep replies together even if the parent was deleted.
+    if (commentsByParent.has(comment.id)) {
+      const replies = document.createElement("div");
+      replies.className = "replies";
+      renderCommentBranch(replies, comment.id, commentsByParent);
+      if (replies.childElementCount) {
+        entry.appendChild(replies);
+      }
+    }
+
+    if (entry.childElementCount) {
+      container.appendChild(entry);
+    }
   }
 }
