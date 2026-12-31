@@ -1,0 +1,7 @@
+const router = require("express").Router();
+const { verifyToken } = require("../middleware/auth");
+const commentController = require("../controllers/commentController");
+
+router.get("/review/:reviewId", verifyToken, commentController.getCommentsByReviewId);
+
+module.exports = router;
