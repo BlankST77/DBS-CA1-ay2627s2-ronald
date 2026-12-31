@@ -34,10 +34,6 @@ function createComment(reviewId) {
   // TODO: Students to implement this function
 }
 
-function deleteComment(commentId, reviewId) {
-  // TODO: Confirm deletion, delete the comment and reload its review's thread.
-}
-
 async function loadProducts() {
   const token = localStorage.getItem("token");
   try {
@@ -230,6 +226,7 @@ function renderProductReviews(reviews) {
     time.textContent = formatDateTime(review.updatedAt);
 
     entry.querySelector(".comments").id = `comments-${review.id}`;
+    entry.querySelector(".comment-status").id = `comment-status-${review.id}`;
     reviewList.appendChild(entry);
     loadComments(review.id);
   }
@@ -327,6 +324,54 @@ function renderCommentBranch(container, parentId, commentsByParent, currentMembe
 
     if (entry.childElementCount) {
       container.appendChild(entry);
+    }
+  }
+}
+
+async function deleteComment(commentId, reviewId) {
+  if (!window.confirm("Delete this comment? Existing replies will remain.")) {
+    return;
+  }
+
+  const message = document.getElementById(`comment-status-${reviewId}`);
+  const token = localStorage.getItem("token");
+  if (!token) {
+    message.textContent = "Please sign in again to delete your comment.";
+    return;
+  }
+
+  // Prevent overlapping deletions while this review's comments reload.
+  const container = document.getElementById(`comments-${reviewId}`);
+  const buttons = container.querySelectorAll(".delete-comment");
+  for (const button of buttons) {
+    button.disabled = true;
+  }
+  message.textContent = "Deleting comment...";
+
+  try {
+    const response = await fetch(`/api/comments/${commentId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      message.textContent = "Please sign in again to delete your comment.";
+      return;
+    }
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      message.textContent = data.message || "Unable to delete your comment.";
+      return;
+    }
+
+    message.textContent = "Comment deleted.";
+    await loadComments(reviewId);
+  } catch (err) {
+    message.textContent = "Could not confirm deletion. Refresh the page before trying again.";
+  } finally {
+    for (const button of buttons) {
+      button.disabled = false;
     }
   }
 }
