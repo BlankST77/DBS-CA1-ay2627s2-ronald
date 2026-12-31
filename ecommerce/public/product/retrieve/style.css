@@ -462,6 +462,17 @@ body {
   font-style: italic;
 }
 
+/* Keep Delete and Reply compact, like the buttons on My Reviews. */
+.comments .comment > button {
+  margin: 6px 8px 0 0;
+  padding: 1px 6px;
+}
+
+.comments .comment > button:focus-visible {
+  outline: 2px solid black;
+  outline-offset: 2px;
+}
+
 @media (max-width: 480px) {
   #productDetail {
     padding: 16px 12px;
