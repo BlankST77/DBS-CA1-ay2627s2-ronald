@@ -3,5 +3,6 @@ const { verifyToken } = require("../middleware/auth");
 const commentController = require("../controllers/commentController");
 
 router.get("/review/:reviewId", verifyToken, commentController.getCommentsByReviewId);
+router.delete("/:commentId", verifyToken, commentController.deleteComment);
 
 module.exports = router;
