@@ -1,5 +1,6 @@
 const reviewModel = require("../models/reviewModel");
 const handleDatabaseError = require("../utils/handleDatabaseError");
+const isValidId = require("../utils/isValidId");
 
 const createReview = async (req, res) => {
   try {
@@ -43,11 +44,6 @@ const getMyReviews = async (req, res) => {
   }
 };
 
-const isValidReviewId = (reviewId) => {
-  // Review IDs use PostgreSQL's positive SERIAL range.
-  return /^[1-9]\d*$/.test(reviewId) && Number(reviewId) <= 2147483647;
-};
-
 const updateReview = async (req, res) => {
   try {
     if (!req.user || !req.user.id) {
@@ -58,7 +54,7 @@ const updateReview = async (req, res) => {
     const reviewId = Number(req.params.reviewId);
     const { rating, reviewText } = req.body || {};
 
-    if (!isValidReviewId(req.params.reviewId)) {
+    if (!isValidId(req.params.reviewId)) {
       return res.status(400).json({ success: false, message: "Invalid review ID." });
     }
 
@@ -87,7 +83,7 @@ const deleteReview = async (req, res) => {
       return res.status(401).json({ success: false, message: "Please sign in." });
     }
 
-    if (!isValidReviewId(req.params.reviewId)) {
+    if (!isValidId(req.params.reviewId)) {
       return res.status(400).json({ success: false, message: "Invalid review ID." });
     }
 
