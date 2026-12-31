@@ -238,5 +238,49 @@ function renderProductReviews(reviews) {
 
     entry.querySelector(".comments").id = `comments-${review.id}`;
     reviewList.appendChild(entry);
+    loadComments(review.id);
+  }
+}
+
+async function loadComments(reviewId) {
+  const container = document.getElementById(`comments-${reviewId}`);
+  const token = localStorage.getItem("token");
+  container.textContent = "Loading comments...";
+
+  try {
+    const response = await fetch(`/api/comments/review/${reviewId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      container.textContent = "Please sign in again to view comments.";
+      return;
+    }
+
+    const data = await response.json();
+    if (!response.ok || !data.success || !Array.isArray(data.comments)) {
+      container.textContent = "Unable to load comments.";
+      return;
+    }
+
+    renderComments(container, data.comments);
+  } catch (err) {
+    container.textContent = "Unable to load comments.";
+  }
+}
+
+function renderComments(container, comments) {
+  container.replaceChildren();
+
+  for (const comment of comments) {
+    if (comment.deletedAt) continue;
+
+    const entry = document.createElement("p");
+    entry.textContent = `${comment.memberUsername}: ${comment.commentText} (${formatDateTime(comment.createdAt)})`;
+    container.appendChild(entry);
+  }
+
+  if (!container.childElementCount) {
+    container.textContent = "No comments yet.";
   }
 }
