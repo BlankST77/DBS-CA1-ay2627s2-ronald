@@ -231,13 +231,7 @@ function renderProductReviews(reviews) {
 
     // Review authors can reply, but cannot start a thread on their own review.
     if (currentMemberId > 0 && currentMemberId !== review.memberId) {
-      const formTemplate = document.getElementById("commentFormTemplate");
-      const form = formTemplate.content.querySelector("form").cloneNode(true);
-      const field = form.querySelector("textarea");
-      field.id = `comment-text-${review.id}`;
-      form.querySelector("label").htmlFor = field.id;
-      form.dataset.reviewId = review.id;
-      article.appendChild(form);
+      article.appendChild(buildCommentForm(review.id));
     }
 
     reviewList.appendChild(entry);
@@ -287,14 +281,16 @@ function renderComments(container, comments) {
 
   // Top-level comments have no parent.
   const currentMemberId = Number(localStorage.getItem("memberId"));
-  renderCommentBranch(container, null, commentsByParent, currentMemberId);
+  const review = container.closest(".product-review");
+  const isReviewAuthor = currentMemberId === Number(review.dataset.memberId);
+  renderCommentBranch(container, null, commentsByParent, currentMemberId, isReviewAuthor);
 
   if (!container.childElementCount) {
     container.textContent = "No comments yet.";
   }
 }
 
-function renderCommentBranch(container, parentId, commentsByParent, currentMemberId) {
+function renderCommentBranch(container, parentId, commentsByParent, currentMemberId, isReviewAuthor) {
   const comments = commentsByParent.get(parentId) || [];
 
   for (const comment of comments) {
@@ -317,13 +313,24 @@ function renderCommentBranch(container, parentId, commentsByParent, currentMembe
         });
         entry.appendChild(deleteButton);
       }
+
+      // Only the review author is restricted from replying to their own comments.
+      if (currentMemberId > 0 && (!isReviewAuthor || comment.memberId !== currentMemberId)) {
+        const replyButton = document.createElement("button");
+        replyButton.type = "button";
+        replyButton.textContent = "Reply";
+        replyButton.addEventListener("click", () => {
+          showReplyForm(comment, replyButton);
+        });
+        entry.appendChild(replyButton);
+      }
     }
 
     // Render replies first to check whether any descendants are still visible.
     if (commentsByParent.has(comment.id)) {
       const replies = document.createElement("div");
       replies.className = "replies";
-      renderCommentBranch(replies, comment.id, commentsByParent, currentMemberId);
+      renderCommentBranch(replies, comment.id, commentsByParent, currentMemberId, isReviewAuthor);
       if (replies.childElementCount) {
         if (comment.deletedAt) {
           const placeholder = document.createElement("p");
@@ -339,6 +346,42 @@ function renderCommentBranch(container, parentId, commentsByParent, currentMembe
       container.appendChild(entry);
     }
   }
+}
+
+function buildCommentForm(reviewId, parentComment = null) {
+  const template = document.getElementById("commentFormTemplate");
+  const form = template.content.querySelector("form").cloneNode(true);
+  const field = form.querySelector("textarea");
+  const label = form.querySelector("label");
+  form.dataset.reviewId = reviewId;
+
+  if (parentComment) {
+    form.dataset.parentCommentId = parentComment.id;
+    field.id = `reply-text-${parentComment.id}`;
+    label.textContent = `Reply to ${parentComment.memberUsername}`;
+  } else {
+    field.id = `comment-text-${reviewId}`;
+  }
+
+  label.htmlFor = field.id;
+  return form;
+}
+
+function showReplyForm(comment, replyButton) {
+  const form = buildCommentForm(comment.reviewId, comment);
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.textContent = "Cancel";
+  cancelButton.addEventListener("click", () => {
+    form.remove();
+    replyButton.hidden = false;
+    replyButton.focus();
+  });
+
+  form.appendChild(cancelButton);
+  replyButton.hidden = true;
+  replyButton.after(form);
+  form.querySelector("textarea").focus();
 }
 
 async function deleteComment(commentId, reviewId) {
