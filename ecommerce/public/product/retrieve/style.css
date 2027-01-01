@@ -462,15 +462,41 @@ body {
   font-style: italic;
 }
 
-/* Keep Delete and Reply compact, like the buttons on My Reviews. */
-.comments .comment > button {
+/* Use the same native buttons for comment actions and forms. */
+.comments .comment > button,
+.comment-form button {
   margin: 6px 8px 0 0;
   padding: 1px 6px;
 }
 
-.comments .comment > button:focus-visible {
+.comments .comment > button:focus-visible,
+.comment-form :focus-visible {
   outline: 2px solid black;
   outline-offset: 2px;
+}
+
+.comment-form {
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Fit the available width at each reply depth. */
+.comment-form textarea {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  resize: vertical;
+}
+
+.comment-form .form-status:not(:empty),
+.product-review .comment-status:not(:empty) {
+  margin-top: 6px;
+  line-height: 1.4;
 }
 
 @media (max-width: 480px) {
