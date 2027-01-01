@@ -23,17 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
   loadProducts();
 });
 
-// =============================================================
-// TODO: Implement this function to create a comment
-// This function should:
-// 1. Read the review ID and comment text from the form
-// 2. Send a POST request to /api/comment/create
-// 3. Display a success or error message
-// =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
-}
-
 async function loadProducts() {
   const token = localStorage.getItem("token");
   try {
@@ -364,6 +353,7 @@ function buildCommentForm(reviewId, parentComment = null) {
   }
 
   label.htmlFor = field.id;
+  form.addEventListener("submit", createComment);
   return form;
 }
 
@@ -382,6 +372,61 @@ function showReplyForm(comment, replyButton) {
   replyButton.hidden = true;
   replyButton.after(form);
   form.querySelector("textarea").focus();
+}
+
+async function createComment(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const field = form.querySelector("textarea");
+  if (field.disabled) return;
+
+  const reviewId = form.dataset.reviewId;
+  const parentCommentId = form.dataset.parentCommentId
+    ? Number(form.dataset.parentCommentId)
+    : null;
+  const message = document.getElementById(`comment-status-${reviewId}`);
+  const token = localStorage.getItem("token");
+  if (!token) {
+    message.textContent = "Please sign in again to post your comment.";
+    return;
+  }
+
+  // Keep the draft unchanged while the server processes this form.
+  const buttons = form.querySelectorAll("button");
+  field.disabled = true;
+  for (const button of buttons) {
+    button.disabled = true;
+  }
+  message.textContent = "Posting comment...";
+
+  try {
+    const response = await fetch(`/api/comments/review/${reviewId}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ commentText: field.value, parentCommentId }),
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      message.textContent = data.message || "Unable to post your comment.";
+      return;
+    }
+
+    form.reset();
+    message.textContent = data.message;
+    await loadComments(reviewId);
+  } catch (err) {
+    message.textContent = "Could not confirm submission. Refresh the page before trying again.";
+  } finally {
+    field.disabled = false;
+    for (const button of buttons) {
+      button.disabled = false;
+    }
+  }
 }
 
 async function deleteComment(commentId, reviewId) {
