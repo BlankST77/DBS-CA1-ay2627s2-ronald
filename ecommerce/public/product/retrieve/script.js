@@ -231,7 +231,11 @@ function renderProductReviews(reviews) {
 async function loadComments(reviewId) {
   const container = document.getElementById(`comments-${reviewId}`);
   const token = localStorage.getItem("token");
-  container.textContent = "Loading comments...";
+  // Leave open replies in place until the refreshed thread is ready.
+  const feedback = document.getElementById(`comment-status-${reviewId}`);
+  if (!container.childElementCount) {
+    feedback.textContent = "Loading comments...";
+  }
 
   try {
     const response = await fetch(`/api/comments/review/${reviewId}`, {
@@ -239,23 +243,26 @@ async function loadComments(reviewId) {
     });
 
     if (response.status === 401 || response.status === 403) {
-      container.textContent = "Please sign in again to view comments.";
+      feedback.textContent = "Please sign in again to view comments.";
       return;
     }
 
     const data = await response.json();
     if (!response.ok || !data.success || !Array.isArray(data.comments)) {
-      container.textContent = "Unable to load comments.";
+      feedback.textContent = "Unable to load comments.";
       return;
     }
 
     renderComments(container, data.comments);
+    feedback.textContent = "";
+    return true;
   } catch (err) {
-    container.textContent = "Unable to load comments.";
+    feedback.textContent = "Unable to load comments.";
   }
 }
 
 function renderComments(container, comments) {
+  const openReplies = container.querySelectorAll(".comment-form");
   container.replaceChildren();
 
   // Group this review's comments without changing the order of siblings.
@@ -273,6 +280,15 @@ function renderComments(container, comments) {
   const review = container.closest(".product-review");
   const isReviewAuthor = currentMemberId === Number(review.dataset.memberId);
   renderCommentBranch(container, null, commentsByParent, currentMemberId, isReviewAuthor);
+
+  // Reuse each open form so its draft and feedback stay with the same parent.
+  for (const form of openReplies) {
+    const button = container.querySelector(`#reply-button-${form.dataset.parentCommentId}`);
+    if (button) {
+      button.hidden = true;
+      button.after(form);
+    }
+  }
 
   if (!container.childElementCount) {
     container.textContent = "No comments yet.";
@@ -307,6 +323,7 @@ function renderCommentBranch(container, parentId, commentsByParent, currentMembe
       if (currentMemberId > 0 && (!isReviewAuthor || comment.memberId !== currentMemberId)) {
         const replyButton = document.createElement("button");
         replyButton.type = "button";
+        replyButton.id = `reply-button-${comment.id}`;
         replyButton.textContent = "Reply";
         replyButton.addEventListener("click", () => {
           showReplyForm(comment, replyButton);
@@ -353,6 +370,12 @@ function buildCommentForm(reviewId, parentComment = null) {
   }
 
   label.htmlFor = field.id;
+  const message = form.querySelector(".form-status");
+  message.id = `${field.id}-status`;
+  field.setAttribute("aria-describedby", message.id);
+  field.addEventListener("input", () => {
+    message.textContent = "";
+  });
   form.addEventListener("submit", createComment);
   return form;
 }
@@ -363,12 +386,13 @@ function showReplyForm(comment, replyButton) {
   cancelButton.type = "button";
   cancelButton.textContent = "Cancel";
   cancelButton.addEventListener("click", () => {
+    const currentButton = document.getElementById(`reply-button-${comment.id}`);
     form.remove();
-    replyButton.hidden = false;
-    replyButton.focus();
+    currentButton.hidden = false;
+    currentButton.focus();
   });
 
-  form.appendChild(cancelButton);
+  form.querySelector(".form-status").before(cancelButton);
   replyButton.hidden = true;
   replyButton.after(form);
   form.querySelector("textarea").focus();
@@ -385,7 +409,14 @@ async function createComment(event) {
   const parentCommentId = form.dataset.parentCommentId
     ? Number(form.dataset.parentCommentId)
     : null;
-  const message = document.getElementById(`comment-status-${reviewId}`);
+  const message = form.querySelector(".form-status");
+  // Check the full draft so a long paste is never silently cut off.
+  if (!field.value.trim() || Array.from(field.value).length > 500) {
+    message.textContent = "Comment text must have 1 to 500 characters.";
+    field.focus();
+    return;
+  }
+
   const token = localStorage.getItem("token");
   if (!token) {
     message.textContent = "Please sign in again to post your comment.";
@@ -417,7 +448,7 @@ async function createComment(event) {
     }
 
     form.reset();
-    message.textContent = data.message;
+    message.textContent = data.message || "Comment posted.";
     await loadComments(reviewId);
   } catch (err) {
     message.textContent = "Could not confirm submission. Refresh the page before trying again.";
@@ -466,8 +497,10 @@ async function deleteComment(commentId, reviewId) {
       return;
     }
 
-    message.textContent = "Comment deleted.";
-    await loadComments(reviewId);
+    const refreshed = await loadComments(reviewId);
+    if (refreshed) {
+      message.textContent = "Comment deleted.";
+    }
   } catch (err) {
     message.textContent = "Could not confirm deletion. Refresh the page before trying again.";
   } finally {

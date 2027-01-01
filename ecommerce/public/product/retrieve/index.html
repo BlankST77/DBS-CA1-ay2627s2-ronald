@@ -131,10 +131,11 @@
       </template>
 
       <template id="commentFormTemplate">
-        <form class="comment-form" method="post">
+        <form class="comment-form" method="post" novalidate>
           <label>Comment</label>
-          <textarea name="commentText" rows="2" maxlength="500" required></textarea>
+          <textarea name="commentText" rows="2" required></textarea>
           <button type="submit">Post</button>
+          <div class="form-status" role="status"></div>
         </form>
       </template>
     </section>
